@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookingSystem", "BookingSystem\BookingSystem.csproj", "{4BB8CEEA-303B-4FB5-9D3D-89F1FADFE152}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookingSystem.Tests", "BookingSystem.Tests\BookingSystem.Tests.csproj", "{99C54F17-3CC0-4B13-97F7-E8CC9C72C1E7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4BB8CEEA-303B-4FB5-9D3D-89F1FADFE152}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BB8CEEA-303B-4FB5-9D3D-89F1FADFE152}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BB8CEEA-303B-4FB5-9D3D-89F1FADFE152}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BB8CEEA-303B-4FB5-9D3D-89F1FADFE152}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99C54F17-3CC0-4B13-97F7-E8CC9C72C1E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99C54F17-3CC0-4B13-97F7-E8CC9C72C1E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99C54F17-3CC0-4B13-97F7-E8CC9C72C1E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99C54F17-3CC0-4B13-97F7-E8CC9C72C1E7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
