@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Дневник тренировок</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="vue.global.prod.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <main id="app" v-cloak>
+        <header>
+            <div>
+                <p class="eyebrow">ЛИЧНАЯ ФИЗИЧЕСКАЯ АКТИВНОСТЬ</p>
+                <h1>Дневник тренировок</h1>
+            </div>
+            <a href="/swagger" target="_blank" rel="noopener">Swagger API</a>
+        </header>
+
+        <nav aria-label="Разделы">
+            <button v-for="(section, key) in sections" :key="key"
+                    :class="{ selected: tab === key }"
+                    :disabled="busy" @click="selectTab(key)">
+                {{ section.title }}
+            </button>
+        </nav>
+
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
+        <div class="layout">
+            <section class="panel list-panel">
+                <h2>{{ sections[tab].title }}</h2>
+                <div v-if="tab === 'activities'" class="filters">
+                    <label>Период
+                        <select v-model="period" @change="reloadActivities" :disabled="busy">
+                            <option value="all">За всё время</option>
+                            <option value="day">За день</option>
+                            <option value="month">За месяц</option>
+                        </select>
+                    </label>
+                    <label v-if="period === 'day'">Дата
+                        <input type="date" v-model="day" @change="reloadActivities" :disabled="busy">
+                    </label>
+                    <label v-if="period === 'month'">Месяц
+                        <input type="month" v-model="month" @change="reloadActivities" :disabled="busy">
+                    </label>
+                </div>
+                <div v-if="tab === 'activities' && period === 'day' && summary" class="sticker" :class="summary.color">
+                    <strong>{{ summary.totalMinutes }} мин.</strong>
+                    <span>{{ summary.label }}</span>
+                </div>
+                <p v-if="busy" class="muted">Загрузка...</p>
+                <p v-else-if="!rows.length" class="muted">Записей пока нет.</p>
+                <div v-else class="table-scroll">
+                    <table>
+                        <thead><tr>
+                            <th v-for="column in sections[tab].columns" :key="column.key">{{ column.title }}</th>
+                            <th>Действия</th>
+                        </tr></thead>
+                        <tbody><tr v-for="item in rows" :key="item.id">
+                            <td v-for="column in sections[tab].columns" :key="column.key">{{ cell(item, column.key) }}</td>
+                            <td class="actions">
+                                <button class="small secondary" @click="edit(item)" :disabled="busy">Изменить</button>
+                                <button class="small danger" @click="remove(item)" :disabled="busy">Удалить</button>
+                            </td>
+                        </tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel form-panel">
+                <h2>{{ form.id ? 'Редактирование' : sections[tab].addTitle }}</h2>
+                <form @submit.prevent="save">
+                    <fieldset :disabled="busy">
+                        <template v-if="tab !== 'activities'">
+                            <label>Название
+                                <input v-model="form.name" required type="text">
+                            </label>
+                            <label v-if="tab === 'programs'">Тип
+                                <input v-model="form.type" required type="text">
+                            </label>
+                            <label v-if="tab === 'exercises'">Программа
+                                <select v-model.number="form.programId" required>
+                                    <option :value="null" disabled>Выберите программу</option>
+                                    <option v-for="item in programs" :key="item.id" :value="item.id">{{ item.name }}</option>
+                                </select>
+                            </label>
+                            <label class="check-label">
+                                <input type="checkbox" v-model="form.isActive">
+                                {{ tab === 'programs' ? 'Активная программа' : 'Активное упражнение' }}
+                            </label>
+                        </template>
+                        <template v-else>
+                            <label>Упражнение
+                                <select v-model.number="form.exerciseId" required :disabled="exerciseLocked">
+                                    <option :value="null" disabled>Выберите упражнение</option>
+                                    <option v-for="item in availableExercises" :key="item.id" :value="item.id">
+                                        {{ item.name }} — {{ programName(item.programId) }}{{ item.isActive ? '' : ' (неактивно)' }}
+                                    </option>
+                                </select>
+                            </label>
+                            <p v-if="exerciseLocked" class="muted">Упражнение неактивно. Изменять его нельзя.</p>
+                            <label>Дата активности
+                                <input v-model="form.date" type="date" required>
+                            </label>
+                            <label>Количество минут
+                                <input v-model.number="form.minutes" type="number" step="any" max="1440" required>
+                            </label>
+                            <label>Примечания
+                                <input v-model="form.notes" type="text">
+                            </label>
+                        </template>
+                        <div class="form-actions">
+                            <button type="submit" class="primary">Сохранить</button>
+                            <button type="button" class="secondary" v-if="form.id" @click="resetForm">Отмена</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+        </div>
+    </main>
+    <p id="vue-error" hidden>Не удалось загрузить Vue.js.
+        Проверьте наличие файла vue.global.prod.js или откройте
+        <a href="/swagger">Swagger API</a>.</p>
+    <noscript>Для интерфейса необходимо включить JavaScript.</noscript>
+</body>
+</html>
